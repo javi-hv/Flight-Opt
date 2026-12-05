@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: flightopt
+      POSTGRES_PASSWORD: flightopt
+      POSTGRES_DB: flightopt
+    ports:
+      - "5434:5432"
+    volumes:
+      - ./sql:/docker-entrypoint-initdb.d:ro
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:

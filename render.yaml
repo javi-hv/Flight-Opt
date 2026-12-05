@@ -1,0 +1,18 @@
+# Render Blueprint: New → Blueprint → pick this repo, branch `backend`.
+services:
+  - type: web
+    name: flight-opt-api
+    runtime: python
+    plan: free
+    branch: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL        # Supabase → Connect → Session pooler URI
+        sync: false
+      - key: CORS_ORIGINS        # https://<your-app>.vercel.app,http://localhost:5173
+        sync: false
+      - key: CORS_ORIGIN_REGEX   # optional, e.g. ^https://flight-opt-.*\.vercel\.app$
+        sync: false
