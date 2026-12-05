@@ -12,7 +12,7 @@ services:
     envVars:
       - key: DATABASE_URL        # Supabase → Connect → Session pooler URI
         sync: false
-      - key: CORS_ORIGINS        # https://<your-app>.vercel.app,http://localhost:5173
+      - key: CORS_ORIGINS        # https://<your-app>.vercel.app,http://localhost:5174
         sync: false
       - key: CORS_ORIGIN_REGEX   # optional, e.g. ^https://flight-opt-.*\.vercel\.app$
         sync: false

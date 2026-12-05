@@ -7,7 +7,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     database_url: str = "postgresql://flightopt:flightopt@localhost:5434/flightopt"
-    cors_origins: str = "http://localhost:5173"
+    cors_origins: str = "http://localhost:5174"
     cors_origin_regex: str | None = None
     optimizer_time_limit_s: int = 5
 

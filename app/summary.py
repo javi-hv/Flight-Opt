@@ -23,7 +23,7 @@ def build_summary_jpg(project: Project) -> bytes:
     frame = Frame(project.origin.lat, project.origin.lon)
 
     fig = plt.figure(figsize=(10, 12), dpi=110)
-    grid = fig.add_gridspec(2, 1, height_ratios=[3, 1.1], hspace=0.12)
+    grid = fig.add_gridspec(2, 1, height_ratios=[3, 0.75], hspace=0.12)
     ax = fig.add_subplot(grid[0])
     for d in route.drones:
         color = COLORS[(d.index - 1) % len(COLORS)]

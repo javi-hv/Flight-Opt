@@ -8,7 +8,7 @@ FastAPI + Postgres (Supabase) + OR-Tools. Stores drone missions and splits them 
 uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requirements-dev.txt
 docker compose up -d db          # Postgres 16 on :5434, schema from sql/001_init.sql
 cp .env.example .env
-.venv/bin/uvicorn app.main:app --reload    # http://localhost:8000/docs
+.venv/bin/uvicorn app.main:app --reload --port 8077   # http://localhost:8077/docs
 .venv/bin/python -m pytest -q             # API tests skip if the database is down
 ```
 
@@ -40,4 +40,4 @@ the global span cost minimises the longest flight. Unneeded drones are left out 
 
 1. Supabase: new project → SQL editor → run `sql/001_init.sql` → **Connect → Session pooler** URI.
 2. Render: New → Blueprint → this repo, branch `backend` (`render.yaml`). Set `DATABASE_URL` and
-   `CORS_ORIGINS` (the Vercel URL, comma-separated with `http://localhost:5173`).
+   `CORS_ORIGINS` (the Vercel URL, comma-separated with `http://localhost:5174`).
